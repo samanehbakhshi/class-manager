@@ -36,7 +36,7 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="rounded-[10px] bg-white shadow-1 dark:bg-gray-dark dark:shadow-card">
+    <div className="rounded-[10px]  shadow-1 dark:bg-gray-dark dark:shadow-card">
       <form onSubmit={handleSubmit} className="space-y-4">
         <h2 className="border-b border-stroke px-4 py-4 font-medium text-dark dark:border-dark-3 dark:text-white sm:px-6 xl:px-7.5">
           ثبت نام
