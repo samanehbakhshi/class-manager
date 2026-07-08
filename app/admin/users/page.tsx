@@ -1,4 +1,5 @@
 import { getUsers } from "@/src/features/users/api/getUsers";
+import DeleteUserButton from "@/src/features/users/components/DeleteUserButton";
 import { requireAdmin } from "@/src/lib/auth/requireAdmin";
 
 
@@ -10,12 +11,13 @@ export default async function UsersPage() {
     <div>
       <h1>Users</h1>
 
+      {users.length === 0 && <p>هیچ کاربری یافت نشد.</p>}
       {users.map((user) => (
-        <div key={user.id}>
+        <div key={user.id} className="text-black flex gap-18">
           {user.first_name} {user.last_name} - {user.role}
+          <DeleteUserButton id={user.id}/>
         </div>
       ))}
-      {users.length === 0 && <p>هیچ کاربری یافت نشد.</p>}
     </div>
   );
 }
