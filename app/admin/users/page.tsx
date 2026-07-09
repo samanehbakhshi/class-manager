@@ -1,6 +1,8 @@
 import { getUsers } from "@/src/features/users/api/getUsers";
 import DeleteUserButton from "@/src/features/users/components/DeleteUserButton";
 import { requireAdmin } from "@/src/lib/auth/requireAdmin";
+import EditUser from "./[id]/edit/page";
+import EditUserButton from "@/src/features/users/components/EditUserButton";
 
 
 export default async function UsersPage() {
@@ -16,6 +18,7 @@ export default async function UsersPage() {
         <div key={user.id} className="text-black flex gap-18">
           {user.first_name} {user.last_name} - {user.role}
           <DeleteUserButton id={user.id}/>
+          <EditUserButton id={user.id}/>
         </div>
       ))}
     </div>
