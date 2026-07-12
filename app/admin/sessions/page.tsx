@@ -1,5 +1,7 @@
 import { getSessions } from "@/src/features/sessions/api/getSessions";
+import EditSessionButton from "@/src/features/sessions/components/EditSessionButton";
 import { requireAdmin } from "@/src/lib/auth/requireAdmin";
+import DeleteSessionButton from "../../../src/features/sessions/components/DeleteSessionButton";
 
 export default async function SessionsPage() {
   await requireAdmin();
@@ -7,7 +9,7 @@ export default async function SessionsPage() {
   const sessions = await getSessions();
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 text-black">
       <h1 className="text-2xl font-bold">Sessions</h1>
 
       {sessions.length === 0 && <p>هیچ جلسه‌ای وجود ندارد.</p>}
@@ -21,6 +23,8 @@ export default async function SessionsPage() {
           <p>Date: {session.session_date}</p>
 
           <p>Status: {session.status}</p>
+          <EditSessionButton id={session.id}/>
+          <DeleteSessionButton id={session.id} />
         </div>
       ))}
     </div>
