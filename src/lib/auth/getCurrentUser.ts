@@ -6,7 +6,7 @@ export async function getCurrentUser() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-console.log(user)
+
   if (!user) return null;
 
   const { data: profile, error } = await supabase
@@ -17,8 +17,7 @@ console.log(user)
 
     console.log(user.id, user.email, profile?.first_name)
 
-console.log("PROFILE:", profile);
-console.log("PROFILE ERROR:", error);
+
   if (error) {
     console.error(error);
     return null;
